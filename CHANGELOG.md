@@ -5,7 +5,7 @@ All notable changes to ForgeIDE are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.5.0] - 2026-12-06
 
 ### Added
 
@@ -20,9 +20,13 @@ and this project follows [Semantic Versioning](https://semver.org/).
     - Atom icons for `requirements.txt`, `pyproject.toml`, `Pipfile`, `.python-version`, `pytest.ini` and `py.typed`,
     and folder icons for `__pycache__`, virtual environments and `env`
 
+#### Examples
+- **Forge Quest - Python**: a small text adventure played in Forge's console, using only Python's standard library.
+
 #### Projects
 - A searchable Recent Projects dialog under File, with an optional startup setting, project creation/opening,
 and removal from recent history without deleting files.
+- Projects now hide `.idea` by default instead of `.forge`
 
 #### Editor
 - The editor now paints a thin vertical line guide spanning opening and closing brackets. This can be turned on and off
@@ -57,9 +61,6 @@ file, with optional `_dark` variants.
   - Folder icons chosen by name with IntelliJ-style regex patterns, so `src`, `tests`, `docs`, `out`, `libs`, `.idea`
   and others each get their own icon. Folders have open and closed versions, and the project root has its own icon.
   - A `.forge` folder icon of Forge's own: the anvil and ingot from the app icon, in Atom Material's folder shape.
-
-#### Projects
-- Projects now hide `.idea` by default instead of `.forge`
 
 #### Settings
 - A new Settings → File Types page chooses which extensions open as GLSL, JSON, TOML or Markdown, such as adding `.vs`
@@ -310,3 +311,4 @@ full move to the Gradle build system.
 [1.3.1]: https://github.com/Deleted-Usr/javakotlin-forgeIDE/compare/v1.3.0...v1.3.1
 [1.3.2]: https://github.com/Deleted-Usr/javakotlin-forgeIDE/compare/v1.3.1...v1.3.2
 [1.4.0]: https://github.com/Deleted-Usr/javakotlin-forgeIDE/compare/v1.3.2...v1.4.0
+[1.5.0]: https://github.com/Deleted-Usr/javakotlin-forgeIDE/compare/v1.4.0...v1.5.0

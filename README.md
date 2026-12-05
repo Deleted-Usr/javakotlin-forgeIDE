@@ -37,7 +37,9 @@ Javadoc (Java) and KDoc (Kotlin).
 - **Tabbed editor:** open multiple files, track unsaved changes, save one file or all of
   them, and undo or redo edits. Tabs show file icons and can be dragged to reorder.
 - **Syntax highlighting:** language-specific lexers highlight Java and, when their plugins
-  are installed, Kotlin and C++. `TODO` and `FIXME` comments are highlighted in the theme's
+  are installed, Kotlin, C++ (including CMake), Rust and Python. GLSL, JSON, TOML and
+  Markdown are highlighted in every project, and **Settings → File Types** chooses which
+  extensions open as each. `TODO` and `FIXME` comments are highlighted in the theme's
   colour, including continuation lines.
 - **Editing aids:** bracket matching, auto-closing brackets and quotes, smart indentation
   on Return and Tab, a custom caret, and current-line and selection painting.
@@ -84,6 +86,10 @@ Javadoc (Java) and KDoc (Kotlin).
 - **Custom themes:** JSON documents in `~/.forge/themes` that start from a built-in theme
   and change its Swing UI defaults and token colours. Saving one in Forge's editor applies
   it straight away. See [Custom Themes](docs/markdown/CustomThemes.md).
+- **File icon sets:** Atom Material Icons ship by default, with Forge's own icons filling
+  any gaps. Java, Kotlin, C++ and Python files show what they declare (class, enum, record,
+  and so on). Add your own sets to `~/.forge/icon-sets` and pick one under
+  **Settings → Theme → File icons**.
 - **Customisation:** editor font and settings, show or hide the toolbar, status bar, and
   tool windows, and reset the layout.
 - **Persistent settings and session:** IDE preferences, the workbench layout, and project
@@ -97,7 +103,7 @@ Javadoc (Java) and KDoc (Kotlin).
 | Java              | Built into the application          | File templates, syntax highlighting, and build, clean, and run through a JDK (external `javac` or the Compiler API). |
 | Kotlin            | Optional `forge-lang-kotlin` plugin | File templates, syntax highlighting, and Kotlin/JVM build and run through an external Kotlin compiler.              |
 | C++               | Optional `forge-lang-cpp` plugin    | File templates, syntax highlighting, and build and run through CMake or direct `g++` compilation.                   |
-| Rust              | Optional `forge-lang-rust` plugin   | Editing scaffold: `.rs` files, starter content and a `src` source root. Syntax highlighting and build/run are not implemented yet. |
+| Rust              | Optional `forge-lang-rust` plugin   | File templates, syntax highlighting, and build, clean, and run through Cargo.                                       |
 | Python            | Optional `forge-lang-python` plugin | File templates, syntax highlighting, and run, syntax check (`compileall`) and clean through a Python interpreter, using the project's `.venv` when it has one. |
 | Lua               | Unfinished source implementation    | Not registered as an available language; its lexer and toolchain are not implemented.                               |
 
@@ -117,7 +123,8 @@ and third-party libraries used by a project must be installed separately.
 - Nothing else to install for building ForgeIDE itself: the Gradle wrapper (Gradle 9.7.1)
   downloads Gradle, Kotlin 2.4.20, and the dependencies below.
 - To run Kotlin projects inside ForgeIDE, an external `kotlinc` installation. To run C++
-  projects, a C++ compiler (and CMake for CMake projects).
+  projects, a C++ compiler (and CMake for CMake projects). To run Rust projects, a Rust
+  toolchain with Cargo. To run Python projects, a Python interpreter.
 
 | Dependency                                | Purpose                                              |
 |-------------------------------------------|------------------------------------------------------|
@@ -135,7 +142,7 @@ From the repository root on Windows:
 ```
 
 Use `./gradlew run` on Unix-like systems. In IntelliJ IDEA, open the repository as a
-Gradle project; the root `settings.gradle.kts` includes the host application and both
+Gradle project; the root `settings.gradle.kts` includes the host application and all four
 language plugins.
 
 ### Build
@@ -143,34 +150,26 @@ language plugins.
 | Gradle task          | Result                                                                                |
 |----------------------|---------------------------------------------------------------------------------------|
 | `build`              | Compiles everything and produces `build/libs/ForgeIDE-Fat.jar`, a runnable uber JAR.  |
-| `buildAllJars`       | Packages the IDE and all three language plugin JARs.                                  |
-| `installPlugins`     | Builds all three plugins and replaces the copies in `~/.forge/plugins`.               |
+| `buildAllJars`       | Packages the IDE and all four language plugin JARs.                                   |
+| `installPlugins`     | Builds all four plugins and replaces the copies in `~/.forge/plugins`.                |
 | `syncDistLibraries`  | Makes `dist/libs` contain exactly the runtime dependencies Gradle resolved.           |
 
 ### Language plugins
 
-The Kotlin, C++ and Rust plugins are Gradle subprojects under `modules/`. The quickest way to
-install them is:
+The Kotlin, C++, Rust and Python plugins are Gradle subprojects under `modules/`. The quickest
+way to install them is:
 
 ```powershell
 .\gradlew.bat installPlugins
 ```
 
-To build them without installing, run
-`.\gradlew.bat :modules:forge-lang-kotlin:build :modules:forge-lang-cpp:build :modules:forge-lang-rust:build`. The JARs
-are written to:
-
-- `modules/forge-lang-kotlin/build/libs/forge-lang-kotlin-1.1.0.jar`
-- `modules/forge-lang-cpp/build/libs/forge-lang-cpp-1.1.0.jar`
-- `modules/forge-lang-rust/build/libs/forge-lang-rust-1.0.0.jar`
+To build them without installing, run `.\gradlew.bat buildAllJars`. Each plugin's JAR is
+written to its own `modules/forge-lang-<name>/build/libs/` folder, named after the plugin and
+its version (for example `forge-lang-kotlin-1.1.0.jar`).
 
 Copy them into `~/.forge/plugins` and restart ForgeIDE. Each JAR includes its
 `LanguageProvider` service registration; ForgeIDE supplies the host classes and shared
 libraries at runtime, so they are not bundled into the plugins.
-
-Rust currently provides an editing scaffold only: new files receive a `fn main()`
-template under the project's `src` directory. The lexer leaves text uncoloured,
-and build/run actions remain unavailable until a Rust toolchain is implemented.
 
 ### Native launchers (optional)
 
@@ -213,13 +212,14 @@ javakotlin-forgeide/
 ├── modules/
 │   ├── forge-lang-kotlin/           Kotlin language plugin (Gradle subproject)
 │   ├── forge-lang-cpp/              C++ language plugin (Gradle subproject)
-│   └── forge-lang-rust/             Rust editing scaffold (Gradle subproject)
+│   ├── forge-lang-rust/             Rust language plugin (Gradle subproject)
+│   └── forge-lang-python/           Python language plugin (Gradle subproject)
 ├── examples/                        Projects to open and run in ForgeIDE
 ├── docs/                            Direction, design notes, and reference material
 ├── packaging/                       Plugin, runtime-image, executable, and icon scripts
 ├── native/                          C++ and Rust Windows launcher implementations
 ├── build.gradle.kts                 Host application build and helper tasks
-└── settings.gradle.kts              Includes the three plugin modules
+└── settings.gradle.kts              Includes the four plugin modules
 ```
 
 `build/`, `out/`, and `dist/` hold generated output and are ignored by Git.
