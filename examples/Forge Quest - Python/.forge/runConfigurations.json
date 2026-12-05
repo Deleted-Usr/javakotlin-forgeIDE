@@ -1,0 +1,36 @@
+{
+    "schemaVersion": 1,
+    "configs": [
+        {
+            "id": "3f9a2c71-5e48-4b0d-a6c3-8d1e7f402b95",
+            "name": "Play",
+            "entryPoint": "src/forgequest/__main__.py",
+            "runtimeOptions": [],
+            "programArguments": [],
+            "workingDirectory": "",
+            "environment": {},
+            "beforeLaunch": "COMPILE_TARGET",
+            "languageOptions": {
+                "python": {
+                    "runAs": "module"
+                }
+            }
+        },
+        {
+            "id": "b72e4d09-1c6a-4f85-9e3b-6a5d2c8f1e47",
+            "name": "Tests",
+            "entryPoint": "src/forgequest/tests/test_game.py",
+            "runtimeOptions": [],
+            "programArguments": ["-v"],
+            "workingDirectory": "",
+            "environment": {},
+            "beforeLaunch": "COMPILE_TARGET",
+            "languageOptions": {
+                "python": {
+                    "runAs": "module"
+                }
+            }
+        }
+    ],
+    "activeId": "3f9a2c71-5e48-4b0d-a6c3-8d1e7f402b95"
+}

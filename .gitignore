@@ -15,6 +15,10 @@ classes/
 cmake-build-debug/
 cmake-build-release/
 
+# Python's compiled cache and virtual environments
+__pycache__/
+.venv/
+
 !src/main/java/com/willclay/**/build/
 
 # ---------- Packaged artifacts ----------

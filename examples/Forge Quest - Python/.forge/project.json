@@ -1,0 +1,20 @@
+{
+    "schemaVersion": 1,
+    "name": "Forge Quest - Python",
+    "language": "python",
+    "workingDirectory": ".",
+    "fileHandling": {
+        "encoding": "UTF-8",
+        "lineSeparators": "preserve"
+    },
+    "excludedPaths": [
+        ".git",
+        ".venv"
+    ],
+    "languageSettings": {
+        "python": {
+            "interpreter": "",
+            "useVirtualEnvironment": true
+        }
+    }
+}
