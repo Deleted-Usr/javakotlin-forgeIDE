@@ -310,6 +310,47 @@ public final class TokenTheme
         return new TokenTheme(styles);
     }
 
+    /// The Godot editor's default dark script colours (Godot 4.6+), from
+    /// `_populate_text_editor_styles` in Godot's `editor_theme_manager.cpp`.
+    /// Godot draws plain text and comments as translucent white; the values
+    /// here are those blended onto the `#1A1A1A` editor background. Token
+    /// types GDScript has no colour for borrow the nearest Godot colour.
+    public static TokenTheme godotDark()
+    {
+        Map<TokenType, AttributeSet> styles = new EnumMap<>(TokenType.class);
+
+        styles.put(TokenType.PLAIN,              style(new Color(0xC6C6C6), false));
+        styles.put(TokenType.KEYWORD,            style(new Color(0xFF7085), false));
+        styles.put(TokenType.LITERAL,            style(new Color(0xFF7085), false));
+        styles.put(TokenType.TYPE,               style(new Color(0x8FFFDB), false));
+        styles.put(TokenType.TYPE_DECLARATION,   style(new Color(0xC7FFED), true));
+        styles.put(TokenType.METHOD_DECLARATION, style(new Color(0x66E6FF), true));
+        styles.put(TokenType.METHOD_CALL,        style(new Color(0x57B3FF), false));
+        styles.put(TokenType.STRING,             style(new Color(0xFFEDA1), false));
+        styles.put(TokenType.CHARACTER,          style(new Color(0xFFEDA1), false));
+        styles.put(TokenType.NUMBER,             style(new Color(0xA1FFE0), false));
+        styles.put(TokenType.COMMENT,            style(new Color(0x8D8D8D), false));
+        styles.put(TokenType.DOC_COMMENT,        style(new Color(0x8094A8), false));
+        styles.put(TokenType.TODO,               style(new Color(0xB89C7A), true));
+        styles.put(TokenType.ANNOTATION,         style(new Color(0xFFB373), false));
+        styles.put(TokenType.PARENTHESES,        style(new Color(0xABC9FF), false));
+        styles.put(TokenType.BRACKETS,           style(new Color(0xABC9FF), false));
+        styles.put(TokenType.BRACES,             style(new Color(0xABC9FF), false));
+        styles.put(TokenType.OPERATOR,           style(new Color(0xABC9FF), false));
+        styles.put(TokenType.PUNCTUATION,        style(new Color(0xABC9FF), false));
+
+        styles.put(TokenType.FIELD,             style(new Color(0xBCE0FF), false));
+        styles.put(TokenType.CONSTANT,          style(new Color(0xBCE0FF), false));
+        styles.put(TokenType.ENUM_MEMBER,       style(new Color(0xBCE0FF), false));
+        styles.put(TokenType.MACRO,             style(new Color(0xFF8CCC), false));
+        styles.put(TokenType.LIFETIME,          style(new Color(0xFFC2A6), false));
+        styles.put(TokenType.MODULE,            style(new Color(0xB8C47D), false));
+        styles.put(TokenType.PRIMITIVE_TYPE,    style(new Color(0x42FFC2), false));
+        styles.put(TokenType.MUTABLE_VARIABLE,  style(new Color(0xC6C6C6), false, true));
+
+        return new TokenTheme(styles);
+    }
+
     /// No italics anywhere, deliberately. The bundled editor face is already the
     /// italic cut, so asking for italic on top of it either does nothing or makes
     /// the toolkit synthesise a second slant.

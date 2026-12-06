@@ -5,6 +5,13 @@ All notable changes to ForgeIDE are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+#### Themes
+- New Godot Dark editor theme. Syntax highlighting and editor UI colours based off of Godot 4.7.2's editor theme.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

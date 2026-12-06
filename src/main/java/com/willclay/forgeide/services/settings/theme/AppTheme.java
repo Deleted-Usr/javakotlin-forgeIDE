@@ -48,6 +48,13 @@ public enum AppTheme implements Theme
             TokenTheme.catppuccinMocha()
     ),
 
+    GODOT_DARK(
+            "godot-dark",
+            "Godot Dark",
+            new GodotDarkLaf(),
+            TokenTheme.godotDark()
+    ),
+
     /// Swing's built-in cross-platform look and feel, with none of Forge's
     /// FlatLaf styling applied. Useful for seeing what depends on FlatLaf.
     METAL(
